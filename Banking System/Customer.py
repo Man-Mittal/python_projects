@@ -12,12 +12,7 @@ def isvalidEmail(email):
     if "@" in email:
         if email.count("@") > 1:
             return False
-        for i in range(len(email)):
-            if email[i] == "@":    # 'i' will store index of @ in email.
-                break
-        if email[i+1] == ".":
-            return False
-    if email[0] == "@" or email[-1] == "@" or email[0] == ".":
+    if not email[0].isalnum() or not email[-1].isalnum():
         return False
     for i in range(len(email)):
         if not email[i].isalnum():
